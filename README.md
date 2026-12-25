@@ -198,9 +198,9 @@ Asimismo, se utilizan mecanismos transaccionales para controlar la persistencia 
 
 Documentación disponible:
 
-[Flujo de devolución de FNC](imagenes/flujo.jpg)
-[Modelo Entidad-Relación definitivo](base-de-datos/MER.png)
-[Esquema físico de base de datos](base-de-datos/Esquema-Fisico.pdf)
+- [Flujo de devolución de FNC](imagenes/flujo.jpg)
+- [Modelo Entidad-Relación definitivo](base-de-datos/MER.png)
+- [Esquema físico de base de datos](base-de-datos/Esquema-Fisico.pdf)
 
 ## 10. Documentación de API e integraciones
 
