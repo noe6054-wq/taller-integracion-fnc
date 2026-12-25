@@ -198,8 +198,9 @@ Asimismo, se utilizan mecanismos transaccionales para controlar la persistencia 
 
 Documentación disponible:
 
-- [Modelo Entidad-Relación definitivo](base-de-datos/MER.png)
-- [Esquema físico de base de datos](base-de-datos/Esquema-Fisico.pdf)
+![Flujo de devolución de FNC](imagenes/flujo.jpg)
+![Modelo Entidad-Relación definitivo](base-de-datos/MER.png)
+![Esquema físico de base de datos](base-de-datos/Esquema-Fisico.pdf)
 
 ## 10. Documentación de API e integraciones
 
@@ -483,6 +484,7 @@ Documentación disponible:
 
 - [Product Backlog](gestion/Product-Backlog.pdf)
 - [Sprint Planning](gestion/Sprint-Planning.pdf)
+
 Las evidencias del historial corporativo se mantienen bajo resguardo y solo se publicarán si cuentan con autorización.
 
 ## 16. Estructura del repositorio académico
