@@ -105,6 +105,8 @@ Desde este módulo se dispone de tres alternativas:
 
 La aplicación a deuda es opcional y depende de las necesidades de la operación.
 
+![Flujo devoución de FNC](imagenes/flujo.jpg)
+
 ```mermaid
 flowchart TD
     A[Administración de FNC] --> B[Consulta de documentos]
