@@ -46,37 +46,44 @@ Los principales desafíos abordados corresponden a:
 
 Reestructurar el módulo Administración de Facturas No Cedidas mediante la modernización de sus componentes tecnológicos, la implementación de funcionalidades y validaciones de negocio, y su integración con Administración de Cuentas por Pagar, preservando la integridad y trazabilidad de las operaciones financieras.
 
-## 5. Alcance funcional
+## 5. Requerimientos funcionales y no funcionales
 
-La solución contempla las siguientes funcionalidades:
+### 5.1. Requerimientos funcionales (RF)
 
-### 5.1. Administración de Facturas No Cedidas
+Se mantienen los identificadores y denominaciones del capítulo 5 del informe final EA3, para asegurar la trazabilidad entre la especificación, la implementación y las pruebas.
 
-- Consulta de documentos mediante filtros de búsqueda.
-- Visualización de antecedentes del Cliente y Deudor.
-- Selección individual y múltiple de documentos.
-- Edición de los montos que serán utilizados.
-- Validación de saldos disponibles.
-- Validación de compatibilidad entre documentos.
-- Control de precisión de montos según moneda.
-- Prevención de documentos duplicados.
-- Selección de destinatarios.
-- Validación de antecedentes bancarios.
-- Procesamiento de giros.
-- Traspaso de fondos hacia Administración de CxP.
-- Generación de comprobantes de operación.
+| Código | Requerimiento funcional | Estado EA3 |
+|---|---|---|
+| RF01 | Búsqueda de FNC | Implementado |
+| RF02 | Visualización de resultados | Implementado |
+| RF03 | Selección individual de FNC | Implementado |
+| RF04 | Selección múltiple condicionada | Implementado |
+| RF05 | Edición del saldo a utilizar | Implementado |
+| RF06 | Revisión previa de la devolución | Implementado |
+| RF07 | Selección del destino | Implementado |
+| RF08 | Gestión de giros a Deudor, Otro Factoring y Empresa Relacionada | Implementado |
+| RF09 | Traspaso al flujo de Cliente mediante CxP | Implementado |
+| RF10 | Aplicación de CxP a deuda del Cliente | Implementado |
+| RF11 | Giro del saldo a favor del Cliente | Implementado |
+| RF12 | Registro de destinatarios y montos | Implementado |
+| RF13 | Comprobante o resumen de resultado | Implementado |
 
-### 5.2. Administración de Cuentas por Pagar
+**Resultado:** 13 de 13 requerimientos funcionales implementados (100 % del alcance funcional). Este indicador corresponde al desarrollo y no equivale a una certificación independiente de QA.
 
-- Consulta de fondos provenientes de Administración de FNC.
-- Consulta de documentos y cuentas por cobrar del Cliente.
-- Aplicación total de fondos a deuda.
-- Aplicación parcial de fondos a deuda.
-- Aplicación parcial combinada con giro del remanente.
-- Giro total al Cliente sin aplicación a deuda.
-- Validación de montos y saldos disponibles.
-- Generación de comprobantes.
-- Trazabilidad entre los módulos involucrados.
+### 5.2. Requerimientos no funcionales (RNF)
+
+Los seis requerimientos no funcionales corresponden al capítulo 6 del informe final y se relacionan con los atributos de calidad de ISO/IEC 25010. Los umbrales son metas propuestas, no resultados medidos.
+
+| Código | Requerimiento | Criterio de evaluación resumido | Estado según apartado 6.1 del informe |
+|---|---|---|---|
+| RNF01 | Rendimiento | 95 % de búsquedas en máximo 3 s y 95 % de validaciones y preparación de devolución en máximo 4 s, bajo condiciones definidas; en estas últimas se excluyen tiempos de servicios externos fuera del control del módulo. | Pendiente de medición. |
+| RNF02 | Seguridad | 100 % de operaciones que modifican información con autorización comprobada; rechazo del 100 % de casos de acceso no autorizado; validaciones críticas de saldo y destino en servidor. | Pendiente de consolidar evidencias. |
+| RNF03 | Fiabilidad e integridad de datos | Rechazo del 100 % de casos de montos superiores al saldo; ausencia de cambios parciales incompatibles en pruebas de fallo transaccional; saldo remanente esperado en el 100 % de casos de reutilización. | En validación. |
+| RNF04 | Usabilidad | Al menos 90 % de participantes completa tareas principales sin asistencia; 100 % de mensajes críticos indica el problema y la acción necesaria cuando corresponda. | Pendiente de validación documentada. |
+| RNF05 | Mantenibilidad | Trazabilidad del 100 % de RF a componentes y pruebas; evidencia de validación del 100 % de reglas críticas; revisión técnica y pruebas antes de integrar cambios. | En revisión. |
+| RNF06 | Compatibilidad | 100 % de casos de interfaz ejecutados correctamente en navegadores soportados acordados, sin errores bloqueantes en flujos prioritarios. | Pendiente de evidencia. |
+
+Las pruebas funcionales, las comprobaciones automatizadas, la verificación de ROLLBACK y el análisis Kiuwan aportan evidencias de calidad, pero no acreditan por sí solos el cumplimiento integral de los seis RNF. Los resultados y limitaciones se detallan en los apartados 13 y 14 de este README.
 
 ## 6. Flujo de negocio
 
