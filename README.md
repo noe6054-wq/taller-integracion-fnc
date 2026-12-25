@@ -211,7 +211,7 @@ El inventario distingue las integraciones identificadas en la copia Web Forms so
 
 Por confidencialidad no se publican URLs internas, credenciales, tokens ni contratos restringidos.
 
-- [Inventario de interfaces API e integraciones (Word)](documentacion/Documentacion-API.docx)
+- [Inventario de interfaces API e integraciones(documentacion/Documentacion-API.pdf)
 
 ## 11. Requisitos de instalación
 
