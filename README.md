@@ -1,4 +1,3 @@
-
 # Administración de Facturas No Cedidas (FNC)
 
 ## Proyecto Final – Taller de Integración Profesional
@@ -105,32 +104,7 @@ Desde este módulo se dispone de tres alternativas:
 
 La aplicación a deuda es opcional y depende de las necesidades de la operación.
 
-![Flujo devoución de FNC](imagenes/flujo.jpg)
-
-```mermaid
-flowchart TD
-    A[Administración de FNC] --> B[Consulta de documentos]
-    B --> C[Selección y validación de montos]
-    C --> D{Destinatario}
-
-    D -->|Deudor| E[Giro directo]
-    D -->|Empresa Relacionada| E
-    D -->|Otro Factoring| E
-    D -->|Cliente| F[Traspaso a CxP]
-
-    E --> G[Validación bancaria]
-    G --> H[Procesamiento del giro]
-
-    F --> I[Administración de CxP]
-    I --> J[Aplicación total a deuda]
-    I --> K[Aplicación parcial y giro]
-    I --> L[Giro total al Cliente]
-
-    H --> M[Comprobante]
-    J --> M
-    K --> M
-    L --> M
-```
+![Flujo de devolución de FNC](imagenes/flujo.jpg)
 
 ## 7. Stack tecnológico
 
@@ -206,9 +180,9 @@ La arquitectura se encuentra documentada mediante el modelo C4, considerando los
 
 Documentación disponible:
 
-- [Diagrama C4 - Nivel 1: Contexto](arquitectura/C4-Nivel1.png)
-- [Diagrama C4 - Nivel 2: Contenedores](arquitectura/C4-Nivel2.png)
-- [Diagrama de flujo FNC y CxP](arquitectura/Diagrama-Flujo-FNC-CXP.png)
+- [Diagrama de arquitectura final](arquitectura/Arquitectura-Final.png)
+- [Documentación de arquitectura C4](arquitectura/Arquitectura-Documentada.pdf)
+- [Diagrama de flujo FNC y CxP](imagenes/flujo.jpg)
 
 ## 9. Modelo de datos
 
@@ -227,39 +201,17 @@ Documentación disponible:
 - [Modelo Entidad-Relación definitivo](base-de-datos/MER.png)
 - [Esquema físico de base de datos](base-de-datos/Esquema-Fisico.pdf)
 
-## 10. Documentación de API
+## 10. Documentación de API e integraciones
 
-La solución utiliza servicios REST para la comunicación entre los componentes de presentación, lógica de negocio y acceso a datos.
+La documentación técnica contiene un inventario de ocho operaciones lógicas de FNC y CxP y diecinueve integraciones de acceso e identidad, personas y clientes, operación y Tesorería. Incluye servicios REST y Web Services, interfaces de persistencia SQL Server y el mapeo de referencia a ASP.NET Core 8 MVC.
 
-Las principales responsabilidades de los servicios corresponden a:
+Entre los servicios identificados se encuentran la validación de login (POST), la consulta de empresas relacionadas (Web Service, protocolo y verbo no especificados) y las órdenes de pago v1/v2 (POST).
 
-- Consulta de Facturas No Cedidas.
-- Consulta de antecedentes de Clientes y Deudores.
-- Consulta de destinatarios.
-- Consulta de bancos y cuentas bancarias.
-- Procesamiento de solicitudes de giro.
-- Procesamiento de traspasos hacia CxP.
-- Consulta de documentos y cuentas por cobrar.
-- Aplicación de fondos a deuda.
-- Procesamiento de giros al Cliente.
+El inventario distingue las integraciones identificadas en la copia Web Forms sobre .NET Framework 4.8 de aquellas cuya implementación y contratos deben verificarse en la solución MVC objetivo. Las operaciones lógicas no equivalen necesariamente a endpoints independientes. El documento constituye un catálogo funcional y técnico, no una especificación OpenAPI completa.
 
-La documentación de servicios considera, según corresponda:
+Por confidencialidad no se publican URLs internas, credenciales, tokens ni contratos restringidos.
 
-- Identificación del servicio.
-- Descripción de la funcionalidad.
-- Método HTTP.
-- Parámetros de entrada.
-- Estructura de la solicitud.
-- Estructura de la respuesta.
-- Validaciones de negocio.
-- Gestión de errores.
-- Requisitos de autenticación y autorización.
-
-Por motivos de confidencialidad, no se publican direcciones internas, credenciales, claves de acceso ni configuraciones sensibles de los servicios corporativos.
-
-Documentación disponible:
-
-- [Documentación técnica de API](documentacion/Documentacion-API.pdf)
+- [Inventario de interfaces API e integraciones (Word)](documentacion/Documentacion-API.docx)
 
 ## 11. Requisitos de instalación
 
@@ -531,46 +483,43 @@ Documentación disponible:
 
 - [Product Backlog](gestion/Product-Backlog.pdf)
 - [Sprint Planning](gestion/Sprint-Planning.pdf)
-- [Evidencias de control de versiones](gestion/Evidencia-Commits-GitLab.pdf)
+Las evidencias del historial corporativo se mantienen bajo resguardo y solo se publicarán si cuentan con autorización.
 
 ## 16. Estructura del repositorio académico
 
 ```text
 taller-integracion-fnc/
-|
-|-- README.md
-|
-|-- codigo-fuente/
-|   |-- README.md
-|
-|-- arquitectura/
-|   |-- C4-Nivel1.png
-|   |-- C4-Nivel2.png
-|   |-- Diagrama-Flujo-FNC-CXP.png
-|
-|-- base-de-datos/
-|   |-- MER.png
-|   |-- Esquema-Fisico.pdf
-|
-|-- documentacion/
-|   |-- Documentacion-API.pdf
-|   |-- Manual-Usuario.pdf
-|   |-- Informe-Ejecutivo.pdf
-|
-|-- pruebas/
-|   |-- Matriz-Pruebas-Funcionales.pdf
-|   |-- Pruebas-Automatizadas.pdf
-|   |-- Evidencia-Rollback.pdf
-|   |-- Resultados-Kiuwan.pdf
-|
-|-- gestion/
-|   |-- Product-Backlog.pdf
-|   |-- Sprint-Planning.pdf
-|   |-- Evidencia-Commits-GitLab.pdf
-|
-|-- video/
-|   |-- README.md
+├── arquitectura/
+│   ├── Arquitectura-Final.png
+│   ├── Arquitectura-Documentada.pdf
+│   └── Diagrama-Flujo-FNC-CXP.png
+├── base-de-datos/
+│   ├── MER.png
+│   ├── Esquema-Fisico.pdf
+│   └── Esquema-Fisico.png
+├── codigo-fuente/
+│   └── README.md
+├── documentacion/
+│   ├── Documentacion-API.docx
+│   ├── Informe-Ejecutivo.pdf
+│   └── Manual-Usuario.pdf
+├── gestion/
+│   ├── Product-Backlog.pdf
+│   └── Sprint-Planning.pdf
+├── imagenes/
+│   └── flujo.jpg
+├── pruebas/
+│   ├── Matriz-Pruebas-Funcionales.pdf
+│   ├── Pruebas-Automatizadas.pdf
+│   ├── Evidencia-Rollback.pdf
+│   ├── Resultados-Kiuwan.pdf
+│   └── Prueba-Usuario-Simulado.md
+├── video/
+│   └── README.md
+└── README.md
 ```
+
+La carpeta `imagenes/` contiene recursos gráficos utilizados en este README. La documentación de arquitectura se mantiene en `arquitectura/`. La plantilla de prueba de usuario simulado no constituye evidencia de ejecución hasta que se complete con resultados reales.
 
 ## 17. Documentación y entregables
 
@@ -598,16 +547,11 @@ El código fuente original del producto fue desarrollado en un contexto empresar
 
 Su distribución y divulgación se encuentran sujetas a las políticas de seguridad, confidencialidad y propiedad intelectual aplicables.
 
-La restricción específica se fundamenta en:
+La restricción se fundamenta en la cláusula 5.1 del contrato individual de trabajo, que establece la obligación de mantener absoluta reserva respecto de las operaciones y datos de la empresa y de sus clientes.
 
-- Documento contractual: [INDICAR DOCUMENTO].
-- Número de cláusula: [INDICAR NÚMERO].
-- Denominación: [INDICAR TÍTULO].
-- Disposición aplicable: [INCORPORAR EXTRACTO AUTORIZADO].
+En aplicación de dicha obligación, y mientras no exista autorización expresa de divulgación, no se publica el código fuente corporativo. La cláusula establece un deber general de reserva y no menciona expresamente el código fuente.
 
-En cumplimiento de las restricciones aplicables, el código fuente propietario no se incorpora al repositorio académico.
-
-Como evidencia alternativa se proporciona documentación técnica autorizada, diagramas de arquitectura, modelo de datos, resultados de pruebas, evidencias de control de versiones y una demostración audiovisual del producto.
+Como evidencia alternativa se contempla, previa autorización de divulgación, documentación técnica, diagramas de arquitectura, modelo de datos, resultados de pruebas, evidencias de control de versiones y una demostración audiovisual del producto.
 
 - [Detalle de las restricciones del código fuente](codigo-fuente/README.md)
 
